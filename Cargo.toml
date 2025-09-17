@@ -24,6 +24,7 @@ subtle = { version = "2.2.1", default-features = false, features = ["i128"] }
 [dev-dependencies]
 blake2b_simd = "1"
 rand = "0.8"
+criterion = { version = "0.5", features = ["html_reports"] }
 
 [features]
 default = ["bits", "std"]
@@ -38,6 +39,10 @@ derive_bits = ["bits", "ff_derive/bits"]
 [[test]]
 name = "derive"
 required-features = ["derive"]
+
+[[bench]]
+name = "sqrt_ratio"
+harness = false
 
 [badges]
 maintenance = { status = "actively-developed" }
